@@ -32,6 +32,6 @@ use Psr\Http\Message\ResponseInterface;
  */
 class ApiHttpException extends Exception
 {
-    public ?ResponseInterface $response;
+    public ?ResponseInterface $response = null;
     public array $requestOptions = [];
 }
