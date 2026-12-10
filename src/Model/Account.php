@@ -36,6 +36,7 @@ class Account
     public ?string $name;
     public ?string $number;
     public ?string $accountNumber;
+    public bool $isPaymentProcessor = false;
     public ?string $type;
 
     public ?string $currentBalance;
@@ -61,6 +62,7 @@ class Account
             $account->currencyCode       = $array['attributes']['currency_code'];
             $account->currentBalance     = $array['attributes']['current_balance'];
             $account->currentBalanceDate = $array['attributes']['current_balance_date'];
+            $account->isPaymentProcessor = $array['attributes']['is_payment_processor'] ?? false;
             return $account;
         }
 
@@ -73,6 +75,7 @@ class Account
         $account->currencyCode       = $array['currency_code'];
         $account->currentBalance     = $array['current_balance'];
         $account->currentBalanceDate = $array['current_balance_date'];
+        $account->isPaymentProcessor = $array['is_payment_processor'] ?? false;
 
         return $account;
     }
@@ -92,6 +95,7 @@ class Account
             'currency_code'        => $this->currencyCode,
             'current_balance'      => $this->currentBalance,
             'current_balance_date' => $this->currentBalanceDate,
+            'is_payment_processor' => $this->isPaymentProcessor,
         ];
     }
 }
